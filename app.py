@@ -302,6 +302,11 @@ def stat_results(n_clicks, dice_data, stat_enable, z, drop_lowest,
     if drop_lowest + drop_highest >= len(dice_data):
         return html.Div("Dropping too many Dice!", style={'color': 'red'}), None
 
+    if stat_enable and (
+            (replace_lowest_bool and replace_lowest_value is None) or
+            (replace_highest_bool and replace_highest_value is None)):
+        return html.Div("Enter a replacement value!", style={'color': 'red'}), None
+
     # parse dice data and get roll probabilities
     dice = [die['values'] for die in dice_data]
     roll_probs, roll_cprobs = calculate_roll(dice, drop_lowest, drop_highest)
