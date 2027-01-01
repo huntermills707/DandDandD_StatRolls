@@ -48,10 +48,11 @@ def get_cprobs(probs):
         cprobs (dict): dict of val:cumlative_probability pairs
     '''
     order = sorted(probs.keys())
-    cprobs = {order[0]: probs[order[0]]}
-    for i in range(len(order)-1):
-        i = order[i]
-        cprobs[i+1] = cprobs[i] + probs[i+1]
+    cprobs = {}
+    total = 0
+    for val in order:
+        total += probs[val]
+        cprobs[val] = total
     return cprobs
 
 
@@ -132,8 +133,8 @@ def get_stats(probs, z=6, z_mod=6, f=lambda x: x):
         stat_probs (dict): dict of probabilities of getting a stat set (cumulative)
         roll_probs_mod (dict): dict of probabilities of getting a roll (modified)
     '''
-    # list of possible rolls
-    span = list(range(min(probs.keys()), max(probs.keys())+1))
+    # list of possible rolls (custom dice can leave gaps between totals)
+    span = sorted(probs)
     combo_probs = defaultdict(float)
 
     # iterate over combinations (more efficient that brute force)
