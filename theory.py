@@ -103,4 +103,12 @@ Since all probabilities are stored, probabilities of cumulated stats can be calc
 Additionally, probabilities can be calculated similarly. by adding the probabilities of all combinations containing a roll and normalize for the number of stats in each combination.
 
 These values are plotted.
+
+#### How The App Computes This Quickly
+
+The sums above are exact, but listing every outcome gets slow: seven six-sided dice already have $6^7 = 279936$ rolls. The app gets the same probabilities without listing them. It walks the possible values from low to high and, at each one, considers how many dice (or stats) $c$ of the $m$ still unplaced land on it:
+$$
+{m \\choose c} p(v)^c
+$$
+Because values are placed in sorted order, each one's position shows whether it is dropped or kept, so only the number placed and the running sum need to be remembered.
 '''
