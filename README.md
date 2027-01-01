@@ -1,9 +1,9 @@
 # Dungeon and Dragons Stat Simulator
 
-[![PyCafe](https://py.cafe/logos/pycafe_logo.png)](https://py.cafe/app/huntermills707/dash-dice-roll-probability) <-- PyCafe Demo 
+**[Try the live app](https://huntermills707.github.io/DandDandD_StatRolls/)**
 
-
-[![render.com](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjp6Ur7pViL-Ggg0oJmlXDDTT3IiIbVUpNfQ&s)](https://danddandd-statrolls.onrender.com/) <-- Render Demo (hobby tier -- much slower PyCafe than running locally)
+It runs entirely in your browser, so the first load takes a few seconds while
+Python starts up.
 
 There are many variations of house rules in regard to stat generation in Dungeons and Dragons.
 Each variant has a different effect on how stats are distributed among PCs and NPCs assuming the stats are generated randomly (IE not via point buy). These house rules can have a significant effect on gameplay because these stats directly affect in-game roll modifiers. Some variants may be highly variable, so some PCs could be significantly weaker than others. This could be fun, but it does depend on play style.
@@ -26,6 +26,20 @@ python app.py
 ```
 
 Then navigate to http://localhost:8051 in your browser.
+
+## Hosting on GitHub Pages
+
+The live app is a static site: Python runs in the visitor's browser
+([Pyodide](https://pyodide.org)), so there is no server to keep up. Every push
+to `master` rebuilds and publishes it (`.github/workflows/pages.yml`).
+
+To build it locally, use Python 3.13, which must match Pyodide's version:
+
+```bash
+pip install -r deploy/requirements-static.txt
+python deploy/build_static.py . dist/site
+python -m http.server -d dist/site   # http://localhost:8000
+```
 
 ## Sample Use Cases
 1. Classic D&D 4d6 Drop Lowest
