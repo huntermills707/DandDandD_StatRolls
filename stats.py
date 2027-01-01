@@ -181,7 +181,7 @@ def calculate_stats(roll_probs, z,
     # build stat modification function
     f = lambda x: stat_mod(x,
                            drop_lowest_stat,
-                           z + drop_lowest_stat - drop_highest_stat,
+                           z + drop_lowest_stat,
                            replace_lowest_value if replace_lowest_bool else None,
                            replace_highest_value if replace_highest_bool else None)
     # determine total stats needed after drops
